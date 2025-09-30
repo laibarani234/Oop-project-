@@ -1,0 +1,114 @@
+package com.hr.test;
+
+import java.awt.Color;
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
+
+public class Patient_Info extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Patient_Info frame = new Patient_Info();
+                    frame.setVisible(true);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    /**
+     * Create the frame.
+     */
+    public Patient_Info() {
+        setTitle("Patient Information");
+        setSize(800, 510);
+        setLocation(300, 150);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        contentPane = new JPanel();
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+        contentPane.setLayout(null);
+        setContentPane(contentPane);
+
+        JPanel panel = new JPanel();
+        panel.setBounds(0, 0, 800, 510);
+        panel.setLayout(null);
+        panel.setBackground(new Color(192, 192, 192));
+        contentPane.add(panel);
+
+        String[] columnNames = { "ID", "Number", "Name", "Gender", "Disease", "Room", "Time", "Deposit" };
+        DefaultTableModel tableModel = new DefaultTableModel(null, columnNames);
+        JTable table = new JTable(tableModel);
+        table.setFont(new Font("Malaika", Font.BOLD, 16));
+        table.setBackground(new Color(195, 175, 170));
+        table.setRowHeight(30);
+        JScrollPane scrollPane = new JScrollPane(table);
+        scrollPane.setBounds(50, 40, 700, 400);
+        panel.add(scrollPane);
+
+        JButton b1 = new JButton("Back");
+        b1.setBounds(350, 450, 100, 30);
+        b1.setBackground(Color.BLACK);
+        b1.setForeground(Color.WHITE);
+        panel.add(b1);
+        b1.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                setVisible(false);
+            }
+        });
+
+        showPatientData(tableModel);
+    }
+
+    private void showPatientData(DefaultTableModel tableModel) {
+        try {
+            Connection conn = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe", "hr", "oracle");
+            PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM patient");
+            ResultSet rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                String id = rs.getString("id");
+                String number = rs.getString("cnumber");
+                String name = rs.getString("name");
+                String gender = rs.getString("gender");
+                String disease = rs.getString("disease");
+                String room = rs.getString("room");
+                String time = rs.getString("admitdate");
+                String deposit = rs.getString("mdeposited");
+
+                tableModel.addRow(new Object[] { id, number, name, gender, disease, room, time, deposit });
+            }
+
+            rs.close();
+            pstmt.close();
+            conn.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}

@@ -1,0 +1,90 @@
+package com.hr.bean;
+
+import java.sql.Date;
+
+public class addpatient {
+    private int id;
+    private String name;
+    private int cnumber;
+    private String gender;
+    private int room;
+    private String disease;
+    private double mdeposited;
+private Date admitdate;
+    public addpatient(int id, String name,int cnumber, String gender,int room, String disease, double mdeposited,Date admitdate) {
+        this.setId(id);
+        this.setName(name);
+        this.setCnumber(cnumber);
+        this.setGender(gender);
+        this.setRoom(room);
+        this.setDisease(disease);
+        this.setMdeposited(mdeposited);
+        this.setAdmitdate(admitdate);
+    }
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public String getGender() {
+		return gender;
+	}
+
+	public void setGender(String gender) {
+		this.gender = gender;
+	}
+
+	
+	public String getDisease() {
+		return disease;
+	}
+
+	public void setDisease(String disease) {
+		this.disease = disease;
+	}
+
+	public int getCnumber() {
+		return cnumber;
+	}
+
+	public void setCnumber(int cnumber) {
+		this.cnumber = cnumber;
+	}
+
+	public int getRoom() {
+		return room;
+	}
+
+	public void setRoom(int room) {
+		this.room = room;
+	}
+
+	public Date getAdmitdate() {
+		return admitdate;
+	}
+
+	public void setAdmitdate(Date admitdate) {
+		this.admitdate = admitdate;
+	}
+
+	public double getMdeposited() {
+		return mdeposited;
+	}
+
+	public void setMdeposited(double mdeposited) {
+		this.mdeposited = mdeposited;
+	}
+
+}

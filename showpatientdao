@@ -1,0 +1,46 @@
+package com.hr.dao.logindao;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class showpatientdao {
+
+    public void showPatientData() {
+        try {
+            Connection conn = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe", "hr", "oracle");
+            PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM patient");
+            ResultSet rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                String id = rs.getString("id");
+                String number = rs.getString("cnumber");
+                String name = rs.getString("name");
+                String gender = rs.getString("gender");
+                String disease = rs.getString("disease");
+                String room = rs.getString("room");
+                String time = rs.getString("admitdate");
+                String deposit = rs.getString("mdeposited");
+
+                System.out.println("ID: " + id);
+                System.out.println("Number: " + number);
+                System.out.println("Name: " + name);
+                System.out.println("Gender: " + gender);
+                System.out.println("Disease: " + disease);
+                System.out.println("Room: " + room);
+                System.out.println("Time: " + time);
+                System.out.println("Deposit: " + deposit);
+                System.out.println("Admit Date:"+time);
+            }
+
+            rs.close();
+            pstmt.close();
+            conn.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}
+

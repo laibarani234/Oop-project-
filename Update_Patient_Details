@@ -1,0 +1,117 @@
+package com.hr.test;
+
+import java.awt.EventQueue;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+
+import com.hr.dao.logindao.updatepatientdao;
+
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+
+public class Update_Patient_Details extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+    private JTextField textField;
+    private JTextField textField_1;
+    private JTextField textField_2;
+    private JTextField textField_3;
+
+    /**
+     * Launch the application.
+     */
+    public static void main(String[] args) {
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Update_Patient_Details frame = new Update_Patient_Details();
+                    frame.setVisible(true);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    /**
+     * Create the frame.
+     */
+    public Update_Patient_Details() {
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 800, 500);
+        contentPane = new JPanel();
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
+
+        JLabel lblNewLabel = new JLabel("Update Patient Details");
+        lblNewLabel.setFont(new Font("Tahoma", Font.BOLD, 27));
+        lblNewLabel.setBounds(161, 30, 329, 56);
+        contentPane.add(lblNewLabel);
+
+        JLabel lblNewLabel_1 = new JLabel("Name");
+        lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 13));
+        lblNewLabel_1.setBounds(55, 109, 80, 13);
+        contentPane.add(lblNewLabel_1);
+
+        textField = new JTextField();
+        textField.setBounds(195, 106, 148, 19);
+        contentPane.add(textField);
+        textField.setColumns(10);
+
+        JLabel lblNewLabel_2 = new JLabel("Room no");
+        lblNewLabel_2.setFont(new Font("Tahoma", Font.BOLD, 13));
+        lblNewLabel_2.setBounds(55, 167, 80, 13);
+        contentPane.add(lblNewLabel_2);
+
+        textField_1 = new JTextField();
+        textField_1.setBounds(195, 165, 148, 19);
+        contentPane.add(textField_1);
+        textField_1.setColumns(10);
+
+        JLabel lblNewLabel_4 = new JLabel("Paid Amount");
+        lblNewLabel_4.setFont(new Font("Tahoma", Font.BOLD, 13));
+        lblNewLabel_4.setBounds(55, 228, 105, 13);
+        contentPane.add(lblNewLabel_4);
+
+        textField_2 = new JTextField();
+        textField_2.setBounds(195, 226, 148, 19);
+        contentPane.add(textField_2);
+        textField_2.setColumns(10);
+
+        JButton btnNewButton = new JButton("Update");
+        btnNewButton.setFont(new Font("Tahoma", Font.BOLD, 14));
+        btnNewButton.setBounds(232, 355, 111, 21);
+        contentPane.add(btnNewButton);
+
+        btnNewButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String name = textField.getText();
+                String roomNo = textField_1.getText();
+                String paidAmount = textField_2.getText();
+               
+                updatepatientdao updatePatientDAO = new updatepatientdao();
+                updatePatientDAO.updatePatient(name, roomNo, paidAmount);
+            }
+        });
+
+        JButton btnNewButton_1 = new JButton("Back");
+        btnNewButton_1.setFont(new Font("Tahoma", Font.BOLD, 14));
+        btnNewButton_1.setBounds(371, 355, 105, 21);
+        contentPane.add(btnNewButton_1);
+
+        btnNewButton_1.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                setVisible(false);
+            }
+        });
+    }
+}
